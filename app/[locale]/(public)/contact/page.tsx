@@ -3,8 +3,12 @@ import { Mail, Phone, MapPin } from 'lucide-react'
 import { getContactPhone } from '@/lib/theme'
 import { telHref } from '@/lib/utils'
 import type { Metadata } from 'next'
+import { sectionPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = { title: 'Contact' }
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params
+  return sectionPageMetadata(locale, 'contact', 'contact')
+}
 
 export default async function ContactPage() {
   const t = await getTranslations('contact')

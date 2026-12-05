@@ -5,8 +5,12 @@ import { getActiveTheme } from '@/lib/theme'
 import { Link } from '@/i18n/navigation'
 import { Prisma, Theme } from '@prisma/client'
 import type { Metadata } from 'next'
+import { sectionPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = { title: 'Activities' }
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params
+  return sectionPageMetadata(locale, 'activities', 'activities')
+}
 export const revalidate = 60
 
 const seasonEmojis: Record<string, string> = {

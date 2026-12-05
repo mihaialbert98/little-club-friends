@@ -4,8 +4,12 @@ import { getActiveTheme } from '@/lib/theme'
 import { getGalleryPhotos } from '@/lib/content'
 import { Theme, Season } from '@prisma/client'
 import type { Metadata } from 'next'
+import { sectionPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = { title: 'Gallery' }
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params
+  return sectionPageMetadata(locale, 'gallery', 'gallery')
+}
 export const revalidate = 60
 
 export default async function GalleryPage() {

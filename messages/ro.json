@@ -67,7 +67,7 @@
     "filter_summer": "Vară",
     "age": "Vârstă",
     "duration": "Durată",
-    "price_from": "De la",
+    "price_from": "De la {price} RON",
     "book_activity": "Sună pentru rezervare",
     "min": "min",
     "season_winter": "Iarnă",
@@ -75,7 +75,6 @@
     "season_both": "Tot anul",
     "age_range": "Vârstă: {min}–{max} ani",
     "duration_hours": "{count, plural, one {# oră} other {# ore}}",
-    "price_from": "De la {price} RON",
     "book_cta": "Sună pentru rezervare",
     "back_link": "← Înapoi la activități",
     "season_label_winter": "Sezon de iarnă",
@@ -204,5 +203,9 @@
     "switch_to_summer": "Activează tema Vară",
     "switch_to_winter": "Activează tema Iarnă",
     "current_theme": "Tema curentă"
+  },
+  "meta": {
+    "title": "Little Club Friends — Aventuri pentru copii la Poiana Brașov",
+    "description": "Lecții de schi, snowboard, ciclism montan și drumeții pentru copii la Poiana Brașov. Instructori certificați, experiențe sigure și de neuitat."
   }
 }

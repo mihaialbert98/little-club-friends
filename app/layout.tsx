@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Righteous, Nunito } from 'next/font/google'
 import { getLocale } from 'next-intl/server'
 import './globals.css'
+import { SITE_URL } from '@/lib/seo'
 
 const righteous = Righteous({
   weight: '400',
@@ -17,6 +18,7 @@ const nunito = Nunito({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     template: '%s | Little Club Friends',
     default: 'Little Club Friends — Aventuri pentru copii la Poiana Brașov',

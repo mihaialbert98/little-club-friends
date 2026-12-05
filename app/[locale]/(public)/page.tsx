@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
+import { pageMetadata } from '@/lib/seo'
 import HeroSection from '@/components/features/home/HeroSection'
 import FeaturedActivities from '@/components/features/home/FeaturedActivities'
 import EventTeaser from '@/components/features/home/EventTeaser'
@@ -8,8 +10,13 @@ import CTASection from '@/components/features/home/CTASection'
 
 export const revalidate = 60
 
-export const metadata: Metadata = {
-  title: 'Little Club Friends — Aventuri pentru copii la Poiana Brașov',
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'meta' })
+  return {
+    ...pageMetadata({ locale, title: t('title'), description: t('description') }),
+    title: { absolute: t('title') },
+  }
 }
 
 export default function HomePage() {

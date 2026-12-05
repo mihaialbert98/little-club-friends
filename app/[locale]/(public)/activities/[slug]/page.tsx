@@ -6,6 +6,7 @@ import { Link } from '@/i18n/navigation'
 import { getContactPhone } from '@/lib/theme'
 import { telHref } from '@/lib/utils'
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 
 interface PageProps {
   params: Promise<{ slug: string; locale: string }>
@@ -29,13 +30,23 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug, locale } = await params
   const activity = await db.activity.findUnique({
     where: { slug },
-    include: { translations: true },
+    include: {
+      translations: true,
+      images: { orderBy: [{ isPrimary: 'desc' }, { sortOrder: 'asc' }], take: 1 },
+    },
   })
-  if (!activity) return { title: 'Activity Not Found' }
+  if (!activity || !activity.isActive) return { title: 'Activity Not Found', robots: { index: false } }
   const translation =
     activity.translations.find((t) => t.locale === locale) ??
+    activity.translations.find((t) => t.locale === 'ro') ??
     activity.translations[0]
-  return { title: translation?.name ?? slug }
+  return pageMetadata({
+    locale,
+    path: `activities/${slug}`,
+    title: translation?.name ?? slug,
+    description: translation?.shortDesc?.trim() || undefined,
+    image: activity.images[0]?.url,
+  })
 }
 
 export async function generateStaticParams() {

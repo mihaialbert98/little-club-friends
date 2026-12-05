@@ -67,7 +67,7 @@
     "filter_summer": "Summer",
     "age": "Age",
     "duration": "Duration",
-    "price_from": "From",
+    "price_from": "From {price} RON",
     "book_activity": "Call to book",
     "min": "min",
     "season_winter": "Winter",
@@ -75,7 +75,6 @@
     "season_both": "Year-round",
     "age_range": "Age: {min}–{max} years",
     "duration_hours": "{count, plural, one {# hour} other {# hours}}",
-    "price_from": "From {price} RON",
     "book_cta": "Call to book",
     "back_link": "← Back to activities",
     "season_label_winter": "Winter season",
@@ -204,5 +203,9 @@
     "switch_to_summer": "Activate Summer theme",
     "switch_to_winter": "Activate Winter theme",
     "current_theme": "Current theme"
+  },
+  "meta": {
+    "title": "Little Club Friends — Outdoor adventures for kids in Poiana Brașov",
+    "description": "Ski, snowboard, mountain biking and hiking lessons for kids in Poiana Brașov. Certified instructors, safe and unforgettable experiences."
   }
 }

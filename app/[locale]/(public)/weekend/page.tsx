@@ -2,8 +2,12 @@ import { getLocale, getTranslations } from 'next-intl/server'
 import EventListSection from '@/components/features/events/EventListSection'
 import { EVENT_CONFIG, getPublicEventList } from '@/lib/events'
 import type { Metadata } from 'next'
+import { sectionPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = { title: 'Activități de weekend' }
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params
+  return sectionPageMetadata(locale, 'weekend', 'weekend')
+}
 export const revalidate = 60
 
 export default async function WeekendPage() {

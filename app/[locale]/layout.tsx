@@ -1,5 +1,6 @@
 import { NextIntlClientProvider } from 'next-intl'
-import { getMessages } from 'next-intl/server'
+import { getMessages, getTranslations } from 'next-intl/server'
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { routing } from '@/i18n/routing'
 import { getActiveTheme } from '@/lib/theme'
@@ -9,6 +10,19 @@ import SeasonalOverlay from '@/components/features/effects/SeasonalOverlay'
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'meta' })
+  return {
+    title: { template: '%s | Little Club Friends', default: t('title') },
+    description: t('description'),
+  }
 }
 
 export default async function LocaleLayout({

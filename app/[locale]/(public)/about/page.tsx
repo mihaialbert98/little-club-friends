@@ -3,8 +3,12 @@ import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { getSectionPhoto } from '@/lib/content'
 import type { Metadata } from 'next'
+import { sectionPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = { title: 'About' }
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params
+  return sectionPageMetadata(locale, 'about', 'about')
+}
 export const revalidate = 60
 
 export default async function AboutPage() {

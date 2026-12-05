@@ -4,6 +4,7 @@ import EventDetailSection from '@/components/features/events/EventDetailSection'
 import { EVENT_CONFIG, getPublicEventDetail, getActiveEventSlugs } from '@/lib/events'
 import { getContactPhone } from '@/lib/theme'
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 
 interface PageProps {
   params: Promise<{ slug: string; locale: string }>
@@ -19,7 +20,14 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug, locale } = await params
   const item = await getPublicEventDetail(EVENT_CONFIG.camps, slug, locale)
-  return { title: item?.name ?? 'Tabără' }
+  if (!item) return { title: 'Tabără', robots: { index: false } }
+  return pageMetadata({
+    locale,
+    path: `tabere/${slug}`,
+    title: item.name,
+    description: item.shortDesc?.trim() || undefined,
+    image: item.images[0]?.url,
+  })
 }
 
 export default async function TabaraDetailPage({ params }: PageProps) {
